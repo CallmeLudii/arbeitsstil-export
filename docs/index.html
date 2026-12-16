@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Arbeitsregeln fürs nächste KI-Projekt erfassen, prüfen und als Paket herunterladen.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Arbeitsstil-Export · Erik Rusert-Beck</title>
+  <link rel="stylesheet" href="stil.css">
+  <script src="paket.js" defer></script>
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <nav class="site"><a href="https://callmeludii.github.io/automation-showcase/">Erik Rusert-Beck</a><a href="https://github.com/CallmeLudii/arbeitsstil-export">GitHub-Repository</a></nav>
+  <header class="hero">
+    <img src="assets/banner.jpg" alt="">
+    <div class="wrap">
+      <h1>Arbeitsstil-Export</h1>
+      <p>Übertrage klare Arbeitsregeln von einem KI-Projekt in das nächste.</p>
+      <a class="button" href="#demo">Interview ausprobieren</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <h2>Vom Interview zur Projektanweisung</h2>
+      <p>Eine fiktive Projektleiterin hält fest, wie Statusberichte aussehen, wie die KI fehlende Angaben behandelt und wann externe Nachrichten freigegeben werden. Daraus entsteht ein Paket mit Projektanweisungen, Chat-Prompt und Prüffällen.</p>
+      <p><a href="https://github.com/CallmeLudii/arbeitsstil-export/blob/main/docs/fallstudie.md">Fallstudie lesen</a> · <a href="https://github.com/CallmeLudii/arbeitsstil-export/tree/main/docs/beispiel">Fertiges Beispiel ansehen</a></p>
+    </section>
+    <section id="demo">
+      <h2>Arbeitsregeln erfassen und exportieren</h2>
+      <p>Die Eingaben bleiben im aktuellen Tab. Verwende für die Vorführung fiktive oder unvertrauliche Regeln.</p>
+      <div class="layout">
+        <form id="interview">
+          <label for="format">Wie soll das Ergebnis aufgebaut sein?</label>
+          <textarea id="format" maxlength="240" rows="2"></textarea>
+          <label for="unsicher">Was soll bei fehlenden Angaben passieren?</label>
+          <textarea id="unsicher" maxlength="240" rows="2"></textarea>
+          <label for="freigabe">Welche Aktion braucht eine Freigabe?</label>
+          <textarea id="freigabe" maxlength="240" rows="2"></textarea>
+          <div class="actions">
+            <button type="submit">Regelliste prüfen</button>
+            <button type="button" class="secondary" id="beispiel">Fiktives Beispiel laden</button>
+          </div>
+        </form>
+        <div class="panel">
+          <h3>Dein Arbeitsstil-Paket</h3>
+          <p id="status" role="status"></p>
+          <noscript>Aktiviere JavaScript für den Browser-Export.</noscript>
+          <section id="pruefen" hidden>
+            <h4>Regeln vor dem Export</h4>
+            <ol id="regelliste"></ol>
+            <button type="button" id="bestatigen">Regeln bestätigen</button>
+          </section>
+          <section id="vorschau" hidden>
+            <h4>Dateivorschau</h4>
+            <label for="datei">Datei auswählen</label>
+            <select id="datei"></select>
+            <pre id="dateivorschau" tabindex="0"></pre>
+            <button type="button" id="export" disabled>Paket als ZIP herunterladen</button>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section class="intro">
+      <h2>In zwei KI-Umgebungen prüfen</h2>
+      <p>Führe die Aufgabe aus <code>PRUEFUNG.md</code> in zwei frischen Sitzungen aus und bewerte die Antworten anhand derselben Kriterien. Die Demo erstellt die Dateien mit Textvorlagen. Die Bewertung der Modellantworten führst du in den Zielumgebungen durch.</p>
+      <p><a href="https://github.com/CallmeLudii/arbeitsstil-export/blob/main/skills/arbeitsstil-export/SKILL.md">Skill öffnen</a> · <a href="https://github.com/CallmeLudii/arbeitsstil-export/blob/main/PROMPT.md">Chat-Prompt öffnen</a></p>
+    </section>
+  </main>
+  <footer class="wrap">Portfolio-Projekt von Erik Rusert-Beck</footer>
+</body>
+</html>
