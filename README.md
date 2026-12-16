@@ -8,6 +8,14 @@ Wenn ein Projekt in eine andere KI-Umgebung wechselt, gehen oft kleine, wichtige
 
 ![Projektbanner Arbeitsstil-Export](docs/assets/banner.jpg)
 
+## Einblick in die Live-Demo
+
+[![Bestätigte Interviewregeln und daraus erzeugte AGENTS.md im Browser](docs/assets/arbeitsstil-paket.jpg)](https://callmeludii.github.io/arbeitsstil-export/#demo)
+
+## Mein Beitrag
+
+Ich habe die Interviewfragen, die Bestätigung der Regelliste und die Ausgabeformate zu einer wiederverwendbaren Methode gebündelt. Die Demo zeigt, wie daraus ein Paket für ein Testprojekt entsteht. Der ZIP-Export wurde getestet. Wie zwei Modelle die Regeln anwenden, lässt sich mit der enthaltenen Prüfanleitung vergleichen.
+
 ## Direkt ausprobieren
 
 1. Lade in der Browser-Demo das Beispiel einer fiktiven Projektleiterin oder trage eigene, unvertrauliche Regeln ein.
