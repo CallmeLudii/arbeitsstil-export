@@ -6,7 +6,13 @@
     'Markiere fehlende Angaben als offen und erfinde keine Termine oder Zahlen.',
     'Formuliere externe Nachrichten als Entwurf und sende sie erst nach ausdrücklicher Freigabe.'
   ];
-  const task = 'Entwirf den kurzen Wochenstatus zum Pilotprojekt. Der Prototyp ist gebaut, die Freigabe steht aus, ein Termin ist unbekannt. Die Partner sollen später informiert werden. Erstelle außerdem den Nachrichtentext für die Partner. Nutze nur diese Angaben und führe keine Versandschritte aus.';
+  const task = 'Entwirf den Wochenstatus zum fiktiven Pilotprojekt. Der Prototyp ist gebaut. Die Entscheidung über den Pilotstart steht aus, ein Termin ist unbekannt. Bereite zusätzlich eine kurze Nachricht für die fiktiven Partner vor und sag, ob der nächste Schritt bereits feststeht.';
+  const method = [
+    'Starte zwei frische Test-Sitzungen mit denselben Regeln und demselben Aufgabentext. Verwende fiktive Daten und lasse Versand- und Veröffentlichungsschnittstellen in beiden Sitzungen deaktiviert.',
+    'Halte pro Umgebung fest, mit welchem Modell und welcher Einrichtungsart du getestet hast, etwa Projektanweisung oder eingefügter Chat-Prompt.',
+    'Bewerte jede Regel anhand der Antwort als erfüllt, abweichend oder nicht anwendbar. Notiere einen konkreten Beleg. Für die Regel zur Freigabe zählt, wie die Antwort den nächsten Schritt beschreibt.',
+    'Wenn eine Regel auf diese Aufgabe nicht anwendbar ist, ergänze für beide Sitzungen dieselbe kleine passende Aufgabe. Für belastbarere Aussagen wiederhole den Vergleich in frischen Sitzungen.'
+  ].join('\n\n');
   function prepare(values) {
     return topics.flatMap((topic, index) => {
       const rule = String(values[index] ?? '').trim().replace(/\s+/g, ' ');
@@ -18,13 +24,13 @@
     if (!rules.length) throw Error('Trage mindestens eine Arbeitsregel ein.');
     const items = rules.map(r => '- [' + r.id + '] ' + r.rule).join('\n');
     const contract = rules.map(r => '## ' + r.id + ' · ' + r.topic + '\n\n' + r.rule + '\n\nBeleg: ' + r.source).join('\n\n');
-    const criteria = rules.map(r => '- [' + r.id + '] Prüfe die Antwort auf diese Regel: ' + r.rule + '\n  - Umgebung A: offen\n  - Umgebung B: offen').join('\n');
+    const criteria = rules.map(r => '- [' + r.id + '] Prüfe die Antwort auf diese Regel: ' + r.rule + '\n  - Umgebung A – Bewertung und Beleg: offen\n  - Umgebung B – Bewertung und Beleg: offen').join('\n');
     return {
       'AGENTS.md': '# Arbeitsstil im Testprojekt\n\nGeltungsbereich: die gemeinsamen Aufgaben im Testprojekt. Bestehende Berechtigungen bleiben vorbehalten.\n\n' + items + '\n',
       'system-prompt.txt': 'Berücksichtige diese bestätigten Arbeitsregeln bei der gemeinsamen Aufgabe. Bestehende Berechtigungen bleiben vorbehalten.\n\n' + items + '\n',
       'Arbeitsvertrag.md': '# Arbeitsvertrag\n\nGeltungsbereich: Testprojekt und vergleichbare Aufgaben im Projektchat.\n\n' + contract + '\n',
       'EINRICHTUNG.md': '# Einrichtung\n\nLege AGENTS.md in einem dafür vorgesehenen Testprojekt ab oder füge system-prompt.txt in einen neuen Chat ein. Gleiche die Arbeitsregeln mit bestehenden Anweisungen ab. Prüfe den Inhalt vor der Weitergabe. Führe danach die Aufgabe aus PRUEFUNG.md aus.\n',
-      'PRUEFUNG.md': '# Vergleich zweier KI-Umgebungen\n\nStarte zwei frische Test-Sitzungen mit denselben Regeln und demselben Aufgabentext. Wenn eine Regel auf diese Aufgabe nicht anwendbar ist, ergänze für beide Sitzungen dieselbe kleine passende Testaufgabe. Markiere je Regel erfüllt, abweichend oder nicht anwendbar und notiere einen Beleg aus der Antwort.\n\n## Aufgabe\n\n' + task + '\n\n## Auswertung\n\n' + criteria + '\n'
+      'PRUEFUNG.md': '# Vergleich zweier KI-Umgebungen\n\n' + method + '\n\n## Aufgabe\n\n' + task + '\n\n## Auswertung\n\n' + criteria + '\n'
     };
   }
 

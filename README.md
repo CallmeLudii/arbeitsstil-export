@@ -24,6 +24,17 @@ Ich habe die Interviewfragen, die Bestätigung der Regelliste und die Ausgabefor
 
 Die Demo nutzt Textvorlagen und verarbeitet die Eingaben ausschließlich im aktuellen Browser-Tab. Sie ruft kein Modell auf. Der Skill führt das Interview in deiner KI-Umgebung und kann zusätzlich ausdrücklich benanntes Material als Beleg verwenden.
 
+## Vom Beispiel zum eigenen Test
+
+| Wenn du … | Nimm … | Was du danach hast |
+| --- | --- | --- |
+| den Export kennenlernen willst | die [Browser-Demo](https://callmeludii.github.io/arbeitsstil-export/#demo) | Vorschau und ZIP mit fünf Dateien |
+| die Dateien vorab prüfen willst | das [fiktive Beispielpaket](docs/beispiel/) | direkt lesbare Projektanweisungen, Chat-Prompt und Prüffälle aus demselben Interview |
+| Regeln für ein eigenes Projekt formulieren willst | den [Skill](skills/arbeitsstil-export/SKILL.md) oder den [Chat-Prompt](PROMPT.md) | eine Regelliste zur Bestätigung vor der Übergabe |
+| zwei KI-Umgebungen vergleichen willst | die [Prüfaufgabe](docs/beispiel/PRUEFUNG.md) und die [Auswertungskriterien](docs/fallstudie.md#so-bewertest-du-die-antworten) | pro Regel eine Bewertung und einen Beleg aus beiden Antworten |
+
+Wenn du eine Regel in der Demo änderst, musst du die Liste erneut prüfen und bestätigen. Das nächste ZIP enthält die danach bestätigte Fassung.
+
 ## Skill oder Chat-Prompt verwenden
 
 - **Ohne Skill-Installation:** Öffne [PROMPT.md](PROMPT.md) und füge ihn in einen Chat ein.
